@@ -1,10 +1,27 @@
-<div class="p-8 bg-gray-100 min-h-screen">
-  <h1 class="text-4xl font-bold text-center text-gray-800 mb-10">{{ title() }}</h1>
+<div class="p-8 bg-gray-100 dark:bg-gray-800 min-h-screen">
+
+  <app-navbar></app-navbar>
+  <main class="p-4">
+    <router-outlet></router-outlet>
+  </main>
+  <h1 class="text-4xl font-bold text-center text-gray-800 dark:text-white mb-10">{{ title() }}</h1>
 
   <!-- The Magic Loop -->
-  <div class="flex flex-wrap justify-center gap-6">
-    @for (item of cards(); track item.title) {
+  <!-- <div class="flex flex-wrap justify-center gap-6">
+    @for (item of photos(); track item.title) {
     <app-card [title]="item.title" [description]="item.description" [imageUrl]="item.imageUrl" />
     }
+  </div> -->
+  <div class="mx-auto overflow-hidden rounded-xl shadow-lg">
+    <div class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-4 w-full scrollbar-none">
+      @for (item of photos(); track item.title) {
+        <div class="snap-center shrink-0 w-full h-full">
+          <app-carousel [title]="item.title" 
+          [description]="item.description" 
+          [imageUrl]="item.imageUrl" 
+          />
+        </div>
+      }
+    </div>
   </div>
 </div>

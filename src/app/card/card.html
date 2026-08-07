@@ -1,14 +1,14 @@
 <div
-    class="max-w-sm rounded-xl overflow-hidden shadow-lg bg-white border border-gray-200 hover:scale-105 transition-transform duration-300">
+    class="max-w-sm rounded-xl overflow-hidden shadow-lg bg-white border dark:bg-black border-gray-200 hover:scale-105 transition-transform duration-300">
     <!-- Use the imageUrl input -->
     <img class="w-full h-48 object-cover" [src]="imageUrl()" alt="Card image">
 
     <div class="px-6 py-4">
         <!-- Use the title input -->
-        <div class="font-bold text-xl mb-2 text-gray-800">{{ title() }}</div>
+        <div class="font-bold text-xl mb-2 text-gray-800 dark:text-white">{{ title() }}</div>
 
         <!-- Use the description input -->
-        <p class="text-gray-600 text-base">
+        <p class="text-gray-600 text-base dark:text-gray-300">
             {{ description() }}
         </p>
     </div>
