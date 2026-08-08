@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-navbar',
@@ -7,8 +7,13 @@ import { Component } from '@angular/core';
   styleUrl: './navbar.css',
 })
 export class Navbar {
+
+  private htmlElement = document.documentElement;
+
+  public isDarkMode = signal(this.htmlElement.classList.contains('dark'));
+
   toggleDarkMode() {
-    const htmlElement = document.documentElement;
-    htmlElement.classList.toggle('dark');
+    this.htmlElement.classList.toggle('dark');
+    this.isDarkMode.set(!this.isDarkMode());
   }
 }

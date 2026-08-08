@@ -4,7 +4,10 @@
   <main class="p-4">
     <router-outlet></router-outlet>
   </main>
-  <h1 class="text-4xl font-bold text-center text-gray-800 dark:text-white mb-10">{{ title() }}</h1>
+  <h1 class="text-4xl font-bold tracking-widest text-center text-4xl sm:text-5xl lg:text-6xl 
+    font-serif bg-gradient-to-r from-gray-900 via-gray-700 to-gray-900 bg-clip-text text-transparent 
+    dark:text-white mb-10">
+    {{ title() }}</h1>
 
   <!-- The Magic Loop -->
   <!-- <div class="flex flex-wrap justify-center gap-6">
@@ -12,15 +15,12 @@
     <app-card [title]="item.title" [description]="item.description" [imageUrl]="item.imageUrl" />
     }
   </div> -->
-  <div class="mx-auto overflow-hidden rounded-xl shadow-lg">
+  <div class="max-w-8xl mx-auto overflow-hidden rounded-xl shadow-lg">
     <div class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-4 w-full scrollbar-none">
       @for (item of photos(); track item.title) {
-        <div class="snap-center shrink-0 w-full h-full">
-          <app-carousel [title]="item.title" 
-          [description]="item.description" 
-          [imageUrl]="item.imageUrl" 
-          />
-        </div>
+      <div class="snap-center shrink-0 w-full h-full">
+        <app-carousel [title]="item.title" [description]="item.description" [imageUrl]="item.imageUrl" />
+      </div>
       }
     </div>
   </div>

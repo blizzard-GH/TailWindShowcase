@@ -11,7 +11,7 @@ import { Carousel } from './carousel/carousel';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('Card Gallery');
+  protected readonly title = signal('Tech Frame Studio');
 
   // Step 2: Define our mock data
   protected readonly photos = signal([
